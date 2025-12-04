@@ -1,0 +1,40 @@
+// BAD 1: EXTRA "" (închidere în plus)
+public class Bad1
+{
+    public static void Main()
+    {
+        if (true)
+        {
+            System.Console.WriteLine("A");
+        }
+    }
+}           // <- corect ar fi să se termine aici
+}           // <- AICI este acolada ÎN PLUS (fără pereche)
+
+// -------------------------------------------------------------
+
+// BAD 2: LIPSEȘTE "}" (deschidere fără închidere)
+public class Bad2
+{
+    public void Foo()
+    {
+        if (true)
+        {
+            System.Console.WriteLine("B");
+        }   // închide if-ul
+    // LIPSESC două acolade de închidere:
+    // }   // pentru metodă
+    // }   // pentru clasă
+
+// -------------------------------------------------------------
+
+// BAD 3: ORDINE GREȘITĂ "}{" (închidere urmată imediat de deschidere)
+public class Bad3
+{
+    public void Bar()
+    {
+        System.Console.WriteLine("C");
+    }}{     // <- aici apare secvența problematică: "}{"
+    // acest bloc rătăcit deschis după o închidere va strica nesting-ul
+    int x = 0;
+}
